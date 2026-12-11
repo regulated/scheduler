@@ -65,7 +65,7 @@ export default function Home() {
             <FieldLabel htmlFor="r2">
               <Field orientation="vertical">
                 <FieldContent>
-                  <FieldTitle><Cog /></FieldTitle>
+                  <FieldTitle><Brain /></FieldTitle>
                   <FieldDescription></FieldDescription>
                 </FieldContent>
                   <RadioGroupItem value="second" id="r2" />
@@ -81,7 +81,7 @@ export default function Home() {
             <FieldLabel htmlFor="r3">
               <Field orientation="vertical">
                 <FieldContent>
-                  <FieldTitle><Brain /></FieldTitle>
+                  <FieldTitle><Cog /></FieldTitle>
                   <FieldDescription></FieldDescription>
                 </FieldContent>
                   <RadioGroupItem value="third" id="r3" />
