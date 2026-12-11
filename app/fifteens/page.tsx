@@ -65,7 +65,7 @@ export default function Home() {
             <FieldLabel htmlFor="r2">
               <Field orientation="vertical">
                 <FieldContent>
-                  <FieldTitle><BookOpenText /></FieldTitle>
+                  <FieldTitle><Cog /></FieldTitle>
                   <FieldDescription></FieldDescription>
                 </FieldContent>
                   <RadioGroupItem value="second" id="r2" />
