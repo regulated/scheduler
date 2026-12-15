@@ -16,23 +16,25 @@ import { cn } from "cn"
 
 import { Brain, Cog, BookCheck, BookOpenText, LayoutFreeform, Boxes } from "lucide-react"
 
+const components  = {
+  'bookCheck': BookCheck,
+  'brain': Brain,
+  'cog': Cog,
+  'bookOpenText': BookOpenText,
+  'boxes': Boxes,
+}
+
+type IconKey = keyof typeof components;
 
 export default function Home() {
 
-  const components  = {
-    'bookCheck': BookCheck,
-    'brain': Brain,
-    'cog': Cog,
-    'bookOpenText': BookOpenText,
-    'boxes': Boxes,
-  }
   
   const [time, setTime] = useState<Date>(new Date());
   const [mounted, setMounted] = useState<boolean>(false);
-  const [choice1, setChoice1] = useState('bookCheck');
-  const [choice2, setChoice2] = useState('bookOpenText');
-  const [choice3, setChoice3] = useState('cog');
-  const [choice4, setChoice4] = useState('boxes');
+  const [choice1, setChoice1] = useState<IconKey>('bookCheck');
+  const [choice2, setChoice2] = useState<IconKey>('bookOpenText');
+  const [choice3, setChoice3] = useState<IconKey>('cog');
+  const [choice4, setChoice4] = useState<IconKey>('boxes');
 
   const Comp1 = components[choice1];
   const Comp2 = components[choice2];
@@ -78,10 +80,8 @@ export default function Home() {
                 <FieldContent>
                   <FieldTitle>
                     <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon">
-                          <Comp1 className="size-full"/> 
-                        </Button> 
+                      <DropdownMenuTrigger>
+                        <Comp1/> 
                       </DropdownMenuTrigger>
                       <DropdownMenuContent>
                         <DropdownMenuItem onClick={() => setChoice1('bookCheck')}>Tickets</DropdownMenuItem>
@@ -108,10 +108,8 @@ export default function Home() {
                 <FieldContent>
                   <FieldTitle>
                   <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon">
-                          <Comp2 className="size-full"/> 
-                        </Button> 
+                      <DropdownMenuTrigger>
+                        <Comp2/> 
                       </DropdownMenuTrigger>
                     <DropdownMenuContent>
                       <DropdownMenuItem onClick={() => setChoice2('bookCheck')}>Tickets</DropdownMenuItem>
@@ -138,10 +136,8 @@ export default function Home() {
                 <FieldContent>
                   <FieldTitle>
                     <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon">
-                          <Comp3 className="size-full"/> 
-                        </Button> 
+                      <DropdownMenuTrigger>
+                        <Comp3/> 
                       </DropdownMenuTrigger>
                       <DropdownMenuContent>
                         <DropdownMenuItem onClick={() => setChoice3('bookCheck')}>Tickets</DropdownMenuItem>
@@ -168,10 +164,8 @@ export default function Home() {
                 <FieldContent>
                   <FieldTitle>
                     <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon">
-                          <Comp4 className="size-full"/> 
-                        </Button> 
+                      <DropdownMenuTrigger>
+                        <Comp4/> 
                       </DropdownMenuTrigger>
                       <DropdownMenuContent>
                         <DropdownMenuItem onClick={() => setChoice4('bookCheck')}>Tickets</DropdownMenuItem>
