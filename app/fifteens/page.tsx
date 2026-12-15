@@ -4,43 +4,17 @@ import { useState, useEffect, useMemo } from "react";
 
 import { Field, FieldSet, FieldContent, FieldLabel, FieldTitle } from "@/components/ui/field"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
 import { cn } from "cn"
 
-import { Brain, Cog, BookCheck, BookOpenText, Boxes } from "lucide-react"
 
-const components  = {
-  'bookCheck': BookCheck,
-  'brain': Brain,
-  'cog': Cog,
-  'bookOpenText': BookOpenText,
-  'boxes': Boxes,
-}
-
-type IconKey = keyof typeof components;
+import { DDL } from "@/app/components/ddl"
 
 export default function Home() {
 
   
   const [time, setTime] = useState<Date | null>(new Date());
   
-  const [choice1, setChoice1] = useState<IconKey>('bookCheck');
-  const [choice2, setChoice2] = useState<IconKey>('bookOpenText');
-  const [choice3, setChoice3] = useState<IconKey>('cog');
-  const [choice4, setChoice4] = useState<IconKey>('boxes');
-  
   const [selectedValue, setSelectedValue] = useState("first");
-
-  const Comp1 = components[choice1];
-  const Comp2 = components[choice2];
-  const Comp3 = components[choice3];
-  const Comp4 = components[choice4];
-  
 
   useEffect(() => {
     const tick = () => setTime(new Date());
@@ -81,18 +55,7 @@ export default function Home() {
               <Field orientation="vertical">
                 <FieldContent>
                   <FieldTitle>
-                    <DropdownMenu>
-                      <DropdownMenuTrigger>
-                        <Comp1/> 
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent>
-                        <DropdownMenuItem onClick={() => setChoice1('bookCheck')}>Tickets</DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => setChoice1('brain')}>Learn</DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => setChoice1('cog')}>Build</DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => setChoice1('bookOpenText')}>Read</DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => setChoice1('boxes')}>Multi</DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
+                    <DDL num={'1'} defaultIcon={'bookCheck'}/>
                   </FieldTitle>
                 </FieldContent>
                 <RadioGroupItem value="first" id="r1" />
@@ -109,18 +72,7 @@ export default function Home() {
               <Field orientation="vertical">
                 <FieldContent>
                   <FieldTitle>
-                  <DropdownMenu>
-                      <DropdownMenuTrigger>
-                        <Comp2/> 
-                      </DropdownMenuTrigger>
-                    <DropdownMenuContent>
-                      <DropdownMenuItem onClick={() => setChoice2('bookCheck')}>Tickets</DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => setChoice2('brain')}>Learn</DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => setChoice2('cog')}>Build</DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => setChoice2('bookOpenText')}>Read</DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => setChoice2('boxes')}>Multi</DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
+                    <DDL num={'2'} defaultIcon={'brain'}/>
                 </FieldTitle>
                 </FieldContent>
                   <RadioGroupItem value="second" id="r2" />
@@ -137,18 +89,7 @@ export default function Home() {
               <Field orientation="vertical">
                 <FieldContent>
                   <FieldTitle>
-                    <DropdownMenu>
-                      <DropdownMenuTrigger>
-                        <Comp3/> 
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent>
-                        <DropdownMenuItem onClick={() => setChoice3('bookCheck')}>Tickets</DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => setChoice3('brain')}>Learn</DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => setChoice3('cog')}>Build</DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => setChoice3('bookOpenText')}>Read</DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => setChoice3('boxes')}>Multi</DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
+                    <DDL num={'3'} defaultIcon={'bookOpenText'}/>
                   </FieldTitle>
                 </FieldContent>
                   <RadioGroupItem value="third" id="r3" />
@@ -165,18 +106,7 @@ export default function Home() {
               <Field orientation="vertical">
                 <FieldContent>
                   <FieldTitle>
-                    <DropdownMenu>
-                      <DropdownMenuTrigger>
-                        <Comp4/> 
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent>
-                        <DropdownMenuItem onClick={() => setChoice4('bookCheck')}>Tickets</DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => setChoice4('brain')}>Learn</DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => setChoice4('cog')}>Build</DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => setChoice4('bookOpenText')}>Read</DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => setChoice4('boxes')}>Multi</DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
+                    <DDL num={'4'} defaultIcon={'cog'}/>
                 </FieldTitle>
                 </FieldContent>
                   <RadioGroupItem value="fourth" id="r4" />
