@@ -2,10 +2,8 @@
 
 import { useState, useEffect, useMemo } from "react";
 
-import { Field, FieldSet, FieldContent, FieldDescription, FieldLabel, FieldTitle } from "@/components/ui/field"
-import { Label } from "@/components/ui/label"
+import { Field, FieldSet, FieldContent, FieldLabel, FieldTitle } from "@/components/ui/field"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
-import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -14,7 +12,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { cn } from "cn"
 
-import { Brain, Cog, BookCheck, BookOpenText, LayoutFreeform, Boxes } from "lucide-react"
+import { Brain, Cog, BookCheck, BookOpenText, Boxes } from "lucide-react"
 
 const components  = {
   'bookCheck': BookCheck,
@@ -29,12 +27,14 @@ type IconKey = keyof typeof components;
 export default function Home() {
 
   
-  const [time, setTime] = useState<Date>(new Date());
-  const [mounted, setMounted] = useState<boolean>(false);
+  const [time, setTime] = useState<Date | null>(new Date());
+  
   const [choice1, setChoice1] = useState<IconKey>('bookCheck');
   const [choice2, setChoice2] = useState<IconKey>('bookOpenText');
   const [choice3, setChoice3] = useState<IconKey>('cog');
   const [choice4, setChoice4] = useState<IconKey>('boxes');
+  
+  const [selectedValue, setSelectedValue] = useState("first");
 
   const Comp1 = components[choice1];
   const Comp2 = components[choice2];
@@ -43,27 +43,29 @@ export default function Home() {
   
 
   useEffect(() => {
-    setMounted(true);
+    const tick = () => setTime(new Date());
+    const initial = setTimeout(tick, 0);   
     const interval = setInterval(() => {
       setTime(new Date());
     }, 1000);
-    return () => clearInterval(interval);
+    return () => {
+      clearTimeout(initial);
+      clearInterval(interval);
+    }
   }, []);
 
   const formattedTime = useMemo<string>(() => {
-    if (!mounted) return "";
+    if (time === null) {
+      return ``;
+    }
     const hours = (time.getHours() % 12 || 12).toString().padStart(2, "0"); 
     const minutes = time.getMinutes().toString().padStart(2, "0"); 
     const seconds = time.getSeconds().toString().padStart(2, "0");
     return `${hours}:${minutes}:${seconds}`; 
-  }, [time, mounted]); 
+  }, [time]); 
 
-  const minutes = useMemo<number>(() => {
-    if (!mounted) return 0;
-    return time.getMinutes();
-  }, [time, mounted]);
+  const minutes = time?.getMinutes();  
 
-  const [selectedValue, setSelectedValue] = useState("first");
   
   return (
     <div className="flex p-12 justify-center items-center flex-col bg-secondary">
@@ -72,7 +74,7 @@ export default function Home() {
         
           <FieldSet className={cn(
               "w-full",
-              (minutes < 15 && selectedValue != "first")
+              (minutes! < 15 && selectedValue != "first")
                 ? "text-unselected bg-stone-900" 
                 : "")}>
             <FieldLabel htmlFor="r1" >
@@ -100,7 +102,7 @@ export default function Home() {
               
           <FieldSet className={cn(
               "w-full",
-              (minutes >= 15 && minutes < 30 && selectedValue != "second")
+              (minutes! >= 15 && minutes! < 30 && selectedValue != "second")
                 ? "text-unselected bg-stone-900 w-full" 
                 : "w-full")}>
             <FieldLabel htmlFor="r2">
@@ -128,7 +130,7 @@ export default function Home() {
 
           <FieldSet className={cn(
               "w-full",
-              (minutes >= 30 && minutes < 45 && selectedValue != "third")
+              (minutes! >= 30 && minutes! < 45 && selectedValue != "third")
                 ? "text-unselected bg-stone-900 w-full" 
                 : "w-full")}>
             <FieldLabel htmlFor="r3">
@@ -156,7 +158,7 @@ export default function Home() {
 
           <FieldSet className={cn(
               "w-full",
-              (minutes >= 45 && selectedValue != "fourth")
+              (minutes! >= 45 && selectedValue != "fourth")
                 ? "text-unselected bg-stone-900 w-full" 
                 : "w-full")}>
             <FieldLabel htmlFor="r4">
