@@ -9,6 +9,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 
+import { Button } from "@/components/ui/button"
+
 import { Brain, Cog, BookCheck, BookOpenText, Boxes } from "lucide-react"
 
 const components  = {
@@ -26,8 +28,6 @@ type DDLProps = {
   defaultIcon: IconKey;
 };
 
-
-
 export const DDL = ({ num, defaultIcon }: DDLProps) => {
 
   const [icon, setIcon] = useState<IconKey>(defaultIcon);
@@ -36,8 +36,9 @@ export const DDL = ({ num, defaultIcon }: DDLProps) => {
   return (
     <div id={num}>
       <DropdownMenu>
-        <DropdownMenuTrigger>
-          <Comp/> 
+        <DropdownMenuTrigger
+          render={<Button variant="ghost" size="icon" aria-label="Choose type"></Button>}>
+            <Comp className="size-full" />
         </DropdownMenuTrigger>
         <DropdownMenuContent>
           <DropdownMenuItem onClick={() => setIcon('bookCheck')}>Tickets</DropdownMenuItem>
