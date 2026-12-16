@@ -11,13 +11,14 @@ import {
 
 import { Button } from "@/components/ui/button"
 
-import { Brain, Cog, BookCheck, BookOpenText, Boxes } from "lucide-react"
+import { Brain, Cog, BookCheck, BookOpenText, Boxes, ChessKnight } from "lucide-react"
 
 const components  = {
   'bookCheck': BookCheck,
   'brain': Brain,
   'cog': Cog,
   'bookOpenText': BookOpenText,
+  'chessKnight': ChessKnight,
   'boxes': Boxes,
 }
 
@@ -45,6 +46,7 @@ export const DDL = ({ num, defaultIcon }: DDLProps) => {
           <DropdownMenuItem onClick={() => setIcon('brain')}>Learn</DropdownMenuItem>
           <DropdownMenuItem onClick={() => setIcon('cog')}>Build</DropdownMenuItem>
           <DropdownMenuItem onClick={() => setIcon('bookOpenText')}>Read</DropdownMenuItem>
+          <DropdownMenuItem onClick={() => setIcon('chessKnight')}>Chess</DropdownMenuItem>
           <DropdownMenuItem onClick={() => setIcon('boxes')}>Multi</DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

@@ -6,11 +6,9 @@ import { Field, FieldSet, FieldContent, FieldLabel, FieldTitle } from '@/compone
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { cn } from 'cn'
 
-
 import { DDL } from '@/app/components/ddl'
 
 export default function Home() {
-
   
   const [time, setTime] = useState<Date | null>(null);
   
@@ -39,7 +37,6 @@ export default function Home() {
   }, [time]); 
 
   const minutes = time?.getMinutes();  
-
   
   return (
     <div className='flex p-12 justify-center items-center flex-col bg-secondary'>
@@ -117,7 +114,6 @@ export default function Home() {
         </RadioGroup>
 
         <div className='p-4'>{formattedTime}</div>
-
       
     </div>
   );
