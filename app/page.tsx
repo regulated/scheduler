@@ -39,7 +39,7 @@ export default function Home() {
   const minutes = time?.getMinutes();  
   
   return (
-    <div className='flex p-12 justify-center items-center flex-col bg-secondary'>
+    <div className='flex w-2xs md:w-3xl p-12 justify-center items-center flex-col'>
 
       <RadioGroup defaultValue='first' value={selectedValue} onValueChange={setSelectedValue} className='max-w-m flex flex-col md:flex-row justify-between'>
         
